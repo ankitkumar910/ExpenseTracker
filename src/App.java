@@ -1,34 +1,36 @@
-import Pojo.Customer;
-import Pojo.Expense;
 import Service.AppService;
 import Service.CustomerService;
-import Service.ExpenseService;
-import java.time.LocalDate;
-import java.time.Month;
-import java.time.format.TextStyle;
-import java.util.*;
+
+import java.util.Scanner;
 
 
 public class App {
     private static Scanner sc = new Scanner(System.in);
+
     public static void main(String[] args) {
 
 
         AppRunner();
-       // check();
+        // check();
     }
 
     static void check() {
 
     }
 
-    static  void AppRunner(){
+    static void AppRunner() {
 
-            AppService.loadApp();
-            int choice = AppService.runChoice(sc);
-            String email = AppService.inputEmail(sc);
-            AppService.performChoice(sc, choice, email);
-            AppService.closeApp();
+        AppService.loadApp();
+        String email = AppService.inputEmail(sc);
+        int user_id = CustomerService.getUserId(email);
+        if (user_id == -1) {
+            System.out.println("User not found.");
+            return;
+        }
+        int choice = AppService.runChoice(sc);
+
+        AppService.performChoice(sc, choice, email, user_id);
+        AppService.closeApp();
 
     }
 }

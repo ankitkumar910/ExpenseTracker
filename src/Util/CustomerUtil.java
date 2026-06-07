@@ -74,5 +74,30 @@ public class CustomerUtil {
         return null;
     }
 
+    public static boolean deleteCustomer(int customerId) {
+        String sql_query = String.format("delete from customer where user_id = %d;",customerId);
+
+        try {
+
+            Connection connection = DriverManager.getConnection(db_url, user, password);
+            Statement statement = connection.createStatement();
+
+
+            int changes = statement.executeUpdate(sql_query);
+            connection.close();
+            if (changes > 0) return true;
+            else return false;
+
+
+
+
+        } catch (SQLException e) {
+            System.out.println(e.getMessage());
+            e.printStackTrace();
+        }
+
+        return false;
+    }
+
     ;
 }

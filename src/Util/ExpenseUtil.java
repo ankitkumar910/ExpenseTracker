@@ -231,5 +231,29 @@ public class ExpenseUtil {
         return false;
     }
 
-    ;;
+    public static boolean deleteExpense(int customerId,int expense_id) {
+
+        String sql_query = String.format("delete from expense where expense_id = %d and user_id = %d;",expense_id,customerId);
+
+        try {
+
+            Connection connection = DriverManager.getConnection(db_url, user, password);
+            Statement statement = connection.createStatement();
+
+
+            int changes = statement.executeUpdate(sql_query);
+            connection.close();
+            if (changes > 0) return true;
+            else return false;
+
+
+
+
+        } catch (SQLException e) {
+            System.out.println(e.getMessage());
+            e.printStackTrace();
+        }
+
+        return false;
+    }
 }

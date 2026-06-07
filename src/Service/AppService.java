@@ -38,6 +38,8 @@ public class AppService {
                 3. Show your expenses
                 4. Summerize your expense
                 5. Update Expense
+                6. Delete Expense
+                7. Delete your account
                 """);
 
 
@@ -53,7 +55,7 @@ public class AppService {
 
         return sc.nextLine();
     }
-    public static void performChoice(Scanner sc,int choice, String email) {
+    public static void performChoice(Scanner sc,int choice, String email,int user_id) {
 
 
         try {
@@ -68,6 +70,11 @@ public class AppService {
             case 4 : ExpenseService.summerizeExpensesByEmail(sc,email);
             break;
             case 5 : ExpenseService.updateExpense(sc,email);
+            break;
+            case 6 : ExpenseService.deleteExpense(sc,email);
+            break;
+            case 7 : CustomerService.deleteCustomer(sc,email);
+            break;
             default:System.out.println("Invalid choice for the operation.");
         }
 

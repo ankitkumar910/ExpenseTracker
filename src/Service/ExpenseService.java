@@ -232,4 +232,63 @@ public class ExpenseService {
         }
 
     }
+
+    public static void deleteExpense(Scanner sc, String email) {
+
+        int customer_id = CustomerService.getUserId(email);
+
+        if(customer_id == -1) {
+            System.out.println("Customer not found");
+            return;
+        }else{
+
+            ArrayList<ExpenseMenu> expenseMenu = ExpenseUtil.showAllExpenses(customer_id);
+            if (expenseMenu.isEmpty()){
+                System.out.println("No expenses present.");
+                return;
+            }
+            System.out.println("Please select which one you want to delete?");
+            System.out.println(" ");
+            for(ExpenseMenu menu : expenseMenu){
+                System.out.println(menu);
+            }
+
+            try {
+                System.out.print("Enter your choice (serial number of the expense) : ");
+                int expense_id = sc.nextInt();
+                sc.nextLine();
+
+                System.out.printf("Are you sure to delete the expense? (Expense ID : %s)\n",expense_id);
+                System.out.print("""
+                        1. Yes
+                        2. No
+                        Your Choice :""");
+                int confirm = sc.nextInt();
+                sc.nextLine();
+
+                if(confirm == 1){
+
+                    boolean deleted = ExpenseUtil.deleteExpense(customer_id,expense_id);
+                    if(deleted){
+                        System.out.println("Expense deleted. ✅");
+                    }else{
+                        System.out.println("Expense not deleted.");
+                    }
+                }else if (confirm == 2){
+                    System.out.println("Okay. Expense will not be deleted.");
+                }else{
+                    System.out.println("Choose either 1(Yes) or 2(No).");
+                    return;
+                }
+
+            } catch (Exception e) {
+                System.out.println("Error Occurred!\nPlease Enter valid choice.");
+                System.out.println(e.getMessage());
+                e.printStackTrace();
+            }
+        }
+
+
+
+    }
 }
